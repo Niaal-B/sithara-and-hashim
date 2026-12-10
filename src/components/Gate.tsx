@@ -4,7 +4,7 @@ import { FallingPetals } from './FallingPetals';
 import { StarMedallion } from './Ornaments';
 
 type GateProps = {
-  onOpen: () => void;
+  onOpen?: () => void;
   onOpened: () => void;
 };
 
@@ -42,7 +42,7 @@ export function Gate({ onOpen, onOpened }: GateProps) {
 
   const handleOpen = () => {
     if (opening) return;
-    onOpen();
+    onOpen?.();
     if (reduce) {
       onOpened();
       return;
